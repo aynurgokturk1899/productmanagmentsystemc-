@@ -1,0 +1,85 @@
+<main>
+  <section class="card">
+    <header>
+      <p class="eyebrow">Angular + PostgreSQL</p>
+      <h1>Ürün Yönetimi</h1>
+      <p class="description">Ürün ekle ve veritabanındaki ürünleri listele.</p>
+    </header>
+
+    <form (ngSubmit)="addProduct()">
+      <label>
+        Ürün adı
+        <input [(ngModel)]="newProduct.name" name="name" placeholder="Örnek: Mouse" required />
+      </label>
+
+      <label>
+        Fiyat
+        <input [(ngModel)]="newProduct.price" name="price" type="number" min="0" step="0.01" placeholder="Örnek: 450" required />
+      </label>
+
+      <label>
+        Kategori
+        <input [(ngModel)]="newProduct.category" name="category" placeholder="Örnek: Elektronik" required />
+      </label>
+
+      <label>
+        Stok
+        <input [(ngModel)]="newProduct.stock" name="stock" type="number" min="0" step="1" placeholder="Örnek: 10" required />
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="isSaving">
+          @if (isSaving) { Kaydediliyor... } @else if (editingProductId !== null) { Ürünü Güncelle } @else { Ürün Ekle }
+        </button>
+        @if (editingProductId !== null) {
+          <button class="secondary" type="button" (click)="cancelEdit()">Vazgeç</button>
+        }
+      </div>
+    </form>
+
+    @if (message) {
+      <p class="message">{{ message }}</p>
+    }
+
+    <div class="list-header">
+      <h2>Ürünler</h2>
+      <button type="button" (click)="loadProducts()">Ürünleri Listele</button>
+    </div>
+
+    @if (!hasLoadedProducts) {
+      <p class="empty">Ürünleri veritabanından görmek için Ürünleri Listele butonuna bas.</p>
+    } @else if (products.length) {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Ürün</th>
+            <th>Kategori</th>
+            <th>Fiyat</th>
+            <th>Stok</th>
+            <th>İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.price }} ₺</td>
+              <td>{{ product.stock }}</td>
+              <td class="actions">
+                <button class="secondary small" type="button" (click)="startEdit(product)">Güncelle</button>
+                <button class="danger small" type="button" [disabled]="isDeletingId === product.id" (click)="deleteProduct(product)">
+                  {{ isDeletingId === product.id ? 'Siliniyor...' : 'Sil' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="empty">Henüz ürün yok.</p>
+    }
+  </section>
+</main>

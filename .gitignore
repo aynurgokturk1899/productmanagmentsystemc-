@@ -1,0 +1,20 @@
+# .NET build output and IDE settings
+[Bb]in/
+[Oo]bj/
+MyMiniProject/build-check/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Frontend dependencies and build output
+ClientApp/node_modules/
+ClientApp/dist/
+ClientApp/.angular/
+
+# Local configuration and logs
+*.log
+.env
+.env.*
+!.env.example
+MyMiniProject/appsettings.json
